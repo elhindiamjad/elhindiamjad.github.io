@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amjad Elhindi Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single column on engineering grid paper; projects as labelled "blocs" like a block diagram */
+:root{
+  --bg:#f3f5f7; --paper:#ffffff; --ink:#18212b; --muted:#5b6674; --line:#d6dde4;
+  --accent:#b8692f; --accent-soft:#f4e6da; --todo:#7a8595;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11161c; --paper:#182029; --ink:#e6ebf0; --muted:#9aa6b3; --line:#2a3540;
+  --accent:#e0915a; --accent-soft:#2f241c; --todo:#8794a2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161c; --paper:#182029; --ink:#e6ebf0; --muted:#9aa6b3; --line:#2a3540;
+  --accent:#e0915a; --accent-soft:#2f241c; --todo:#8794a2; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:28px 28px;background-attachment:fixed}
+.wrap{max-width:820px;margin:0 auto;padding-block:48px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:28px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:28px clamp(18px,4vw,36px)}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.05;margin:.3em 0 .25em;text-wrap:balance;letter-spacing:-.01em}
+h2{font-family:var(--f-display);font-weight:700;font-size:1.35rem;margin:0 0 14px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:700;font-size:1.08rem;margin:0}
+p{margin:0;max-width:65ch}
+.lead{font-size:1.15rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{font-family:var(--f-mono);font-size:13px;padding:4px 10px;border:1px solid var(--accent);color:var(--accent);border-radius:3px;background:var(--accent-soft)}
+.todo{color:var(--todo);font-style:italic}
+.todo::before{content:"[à compléter] ";font-family:var(--f-mono);font-style:normal;font-size:12px;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.bloc{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.meta{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.rows{display:grid;grid-template-columns:150px 1fr;gap:10px 18px}
+.rows dt{font-family:var(--f-mono);font-size:13px;color:var(--muted);padding-top:2px}
+.rows dd{margin:0;min-width:0}
+@media (max-width:520px){.rows{grid-template-columns:1fr;gap:2px}.rows dd{margin-bottom:12px}}
+footer{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="sheet">
+    <div class="label">Toulouse INP-ENSEEIHT · 3EA · E-portfolio PPP</div>
+    <h1>Amjad Elhindi</h1>
+    <p class="lead">Élève ingénieur en électronique, énergie électrique et automatique. Je m'intéresse à la conversion d'énergie, à la commande des systèmes et à la robotique, avec une passion pour l'automobile.</p>
+    <div class="tags">
+      <span class="tag">Automatique</span><span class="tag">Robotique</span><span class="tag">CERE</span><span class="tag">Véhicule électrique</span>
+    </div>
+  </header>
+
+  <section class="sheet">
+    <h2>Projet professionnel</h2>
+    <p class="todo">Filière visée, métier ciblé, type d'entreprise et pourquoi. Deux ou trois phrases suffisent.</p>
+  </section>
+
+  <section class="sheet">
+    <h2>Projets</h2>
+    <div class="grid">
+      <article class="bloc">
+        <div class="meta">TIPE · Classes préparatoires</div>
+        <h3>Classification d'images hyperspectrales</h3>
+        <p>Classification des pixels du jeu de données Indian Pines avec un réseau de neurones convolutif sous PyTorch.</p>
+        <p class="todo">Ta démarche, tes résultats (précision obtenue) et le lien GitHub.</p>
+      </article>
+      <article class="bloc">
+        <div class="meta">Projet personnel · En cours</div>
+        <h3>Robot pendule inversé</h3>
+        <p>Robot auto-équilibré sous ROS 2 : asservissement de l'angle d'inclinaison en temps réel.</p>
+        <p class="todo">Matériel utilisé, loi de commande, où tu en es, photos ou vidéo.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <h2>Expériences</h2>
+    <p class="todo">Stages, jobs, associations, compétitions. Pour chacun : dates, structure, ce que tu as fait.</p>
+  </section>
+
+  <section class="sheet">
+    <h2>Compétences</h2>
+    <dl class="rows">
+      <dt>Programmation</dt><dd>Python, PyTorch, ROS 2 <span class="todo">autres langages</span></dd>
+      <dt>Logiciels</dt><dd class="todo">MATLAB/Simulink, LTspice, CAO…</dd>
+      <dt>Langues</dt><dd class="todo">Niveaux en français, anglais, arabe…</dd>
+      <dt>Savoir-être</dt><dd class="todo">Deux ou trois qualités avec un exemple concret.</dd>
+    </dl>
+  </section>
+
+  <section class="sheet">
+    <h2>Contact</h2>
+    <dl class="rows">
+      <dt>E-mail</dt><dd class="todo">ton adresse</dd>
+      <dt>LinkedIn</dt><dd class="todo">lien de ton profil</dd>
+      <dt>GitHub</dt><dd class="todo">lien de ton profil</dd>
+    </dl>
+  </section>
+
+  <footer>Mis à jour en octobre 2026</footer>
+</div>
+</body>
+</html>
