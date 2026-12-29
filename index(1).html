@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amjad Elhindi Portfolio</title>
+<meta name="claude:search" content="E-portfolio d'un élève ingénieur de l'ENSEEIHT en électronique, énergie électrique et automatique. On y lit son projet professionnel, sa formation, son expérience, ses projets embarqués et FPGA, ses compétences et ses contacts. Page sobre sur fond de papier millimétré, projets présentés en blocs comme un schéma fonctionnel. Aussi appelé CV en ligne ou portfolio PPP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single column on engineering grid paper; projects as labelled "blocs" like a block diagram */
+:root{
+  --bg:#f3f5f7; --paper:#ffffff; --ink:#18212b; --muted:#5b6674; --line:#d6dde4;
+  --accent:#b8692f; --accent-soft:#f4e6da;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11161c; --paper:#182029; --ink:#e6ebf0; --muted:#9aa6b3; --line:#2a3540;
+  --accent:#e0915a; --accent-soft:#2f241c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161c; --paper:#182029; --ink:#e6ebf0; --muted:#9aa6b3; --line:#2a3540;
+  --accent:#e0915a; --accent-soft:#2f241c; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:28px 28px;background-attachment:fixed;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-block:max(48px,env(safe-area-inset-top,0px)) 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:28px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:28px clamp(18px,4vw,36px)}
+.label{font-family:var(--f-mono);font-size:13px;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.05;margin:.3em 0 .25em;text-wrap:balance;letter-spacing:-.01em}
+h2{font-family:var(--f-display);font-weight:700;font-size:1.35rem;margin:0 0 14px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:700;font-size:1.08rem;margin:0;text-wrap:balance}
+p{margin:0;max-width:65ch}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.lead{font-size:1.15rem;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{font-family:var(--f-mono);font-size:13px;padding:4px 10px;border:1px solid var(--accent);color:var(--accent);border-radius:3px;background:var(--accent-soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.bloc{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.wide{grid-column:1/-1}
+.meta{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tools span{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:2px 8px}
+.rows{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px 18px;margin:0}
+.rows dt{font-family:var(--f-mono);font-size:13px;color:var(--muted);padding-top:3px}
+.rows dd{margin:0;min-width:0}
+.rows strong,.job strong{font-weight:600}
+.job{display:flex;flex-direction:column;gap:10px}
+a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:540px){.rows{grid-template-columns:1fr;gap:2px}.rows dd{margin-bottom:14px}}
+footer{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="sheet">
+    <div class="label">Toulouse INP-ENSEEIHT · Département 3EA · 2e année</div>
+    <h1>Amjad Elhindi</h1>
+    <p class="lead">Élève ingénieur en électronique, énergie électrique et automatique. Je conçois des systèmes embarqués, du capteur analogique jusqu'à la logique sur FPGA, et je cherche un stage de 3 mois.</p>
+    <div class="tags">
+      <span class="tag">Systèmes embarqués</span><span class="tag">FPGA</span><span class="tag">Électronique analogique</span><span class="tag">Automatique</span><span class="tag">Temps réel</span>
+    </div>
+  </header>
+
+  <section class="sheet">
+    <h2>Projet professionnel</h2>
+    <div class="stack">
+      <p>Mon objectif est de devenir ingénieur en automatique et systèmes embarqués. Après le parcours Énergie et mathématiques appliquées au semestre 7, je vise la filière SATR au semestre 8, puis ACISE au semestre 9, pour approfondir la commande et le temps réel.</p>
+      <p>Ce qui me motive en automatique, c'est de faire passer un système réel d'un modèle à une commande qui fonctionne sur une carte embarquée, comme sur mon robot à pendule inversé. Je cherche un stage de 3 mois en automatique ou en systèmes embarqués.</p>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <h2>Formation</h2>
+    <dl class="rows">
+      <dt>Depuis sept. 2025</dt>
+      <dd><strong>Toulouse INP-ENSEEIHT</strong>, Toulouse. Élève ingénieur, département Électronique, énergie électrique, automatique (3EA).</dd>
+      <dt>2024 – 2025</dt>
+      <dd><strong>MP*, CPGE Al-Qalam</strong>, Agadir. Section excellence, bourse au mérite.</dd>
+      <dt>2023 – 2024</dt>
+      <dd><strong>MPSI, Lycée Reda Slaoui</strong>, Agadir.</dd>
+    </dl>
+  </section>
+
+  <section class="sheet">
+    <h2>Expérience</h2>
+    <div class="job">
+      <div class="meta">Été 2026 · Agadir, Maroc</div>
+      <h3>Stage d'observation en électricité du bâtiment</h3>
+      <p><strong>Resort Travaux Divers</strong>, entreprise d'installations électriques.</p>
+      <ul>
+        <li>Suivi du chantier d'éclairage d'une partie d'un CHU privé : lecture des plans d'implantation, repérage des circuits et positionnement des points lumineux.</li>
+        <li>Observation de la mise en œuvre : cheminement et tirage des câbles, raccordement des luminaires, alimentation depuis les tableaux divisionnaires.</li>
+        <li>Contraintes d'un site hospitalier (éclairage de sécurité, continuité de service), règles de sécurité électrique et organisation d'une équipe travaux.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <h2>Projets</h2>
+    <div class="grid">
+      <article class="bloc wide">
+        <div class="meta">Projet d'équipe · ENSEEIHT · 2025 – 2026</div>
+        <h3>Moniteur cardiaque par photopléthysmographie</h3>
+        <p>Objet connecté qui mesure le rythme cardiaque par la lumière, avec toute la chaîne d'acquisition analogique et la conversion A/N.</p>
+        <ul>
+          <li>Caractérisation du capteur optique SFH7070, dimensionnement du miroir de courant qui pilote les LED, choix de la résistance de transimpédance et étude du rapport signal sur bruit.</li>
+          <li>Amplificateur discret à trois étages (drain commun, paire différentielle, collecteur commun), filtre passe-haut de liaison et passe-bas de Rauch, validés en simulation et au banc.</li>
+          <li>Échantillonneur-bloqueur et convertisseur simple rampe 8 bits à 100 Hz, avec compteur et logique de commande sur FPGA, puis reconstruction du signal cardiaque sous MATLAB.</li>
+        </ul>
+        <div class="tools"><span>OrCAD PSpice</span><span>FPGA</span><span>MATLAB</span><span>Oscilloscope</span></div>
+      </article>
+      <article class="bloc">
+        <div class="meta">ENSEEIHT · 2025 – 2026</div>
+        <h3>Robot mobile autonome « BoB »</h3>
+        <p>Programmation bas niveau en assembleur Nios II des actionneurs, capteurs, GPIO et afficheurs, et architecture logicielle embarquée pour la navigation et le contrôle temps réel.</p>
+        <div class="tools"><span>DE1-SoC</span><span>Assembleur Nios II</span></div>
+      </article>
+      <article class="bloc">
+        <div class="meta">Projet personnel · en cours</div>
+        <h3>Robot à pendule inversé</h3>
+        <p>Modélisation du système et simulation de la loi de commande sous MATLAB/Simulink, puis prototype sur ESP32 : choix des capteurs et actionneurs, architecture de la boucle d'asservissement.</p>
+        <div class="tools"><span>MATLAB/Simulink</span><span>ESP32</span></div>
+      </article>
+      <article class="bloc wide">
+        <div class="meta">TIPE · CPGE · 2024 – 2025</div>
+        <h3>Classification d'images hyperspectrales</h3>
+        <p>Implémentation et entraînement de réseaux de neurones convolutifs en Python, avec une étude comparative de plusieurs architectures sur des données à haute dimension.</p>
+        <div class="tools"><span>Python</span><span>CNN</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <h2>Compétences</h2>
+    <dl class="rows">
+      <dt>Programmation</dt><dd>C, Python, assembleur Nios II, MATLAB</dd>
+      <dt>Électronique et embarqué</dt><dd>FPGA DE1-SoC, ESP32, machines à états, logique combinatoire et séquentielle, électronique analogique (amplification, filtrage actif), conversion A/N</dd>
+      <dt>Instrumentation et outils</dt><dd>Banc de mesure (oscilloscope, GBF, BenchVue), OrCAD PSpice, Simulink, Linux, LaTeX</dd>
+      <dt>Langues</dt><dd>Arabe (langue maternelle), français (courant), anglais (courant)</dd>
+      <dt>Centres d'intérêt</dt><dd>Musique</dd>
+    </dl>
+  </section>
+
+  <section class="sheet">
+    <h2>Contact</h2>
+    <dl class="rows">
+      <dt>E-mail</dt><dd>amjad.elhindi@etu.toulouse-inp.fr</dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/elhindiamjad">github.com/elhindiamjad</a></dd>
+    </dl>
+  </section>
+
+  <footer>Mis à jour en décembre 2026</footer>
+</div>
+</body>
+</html>
